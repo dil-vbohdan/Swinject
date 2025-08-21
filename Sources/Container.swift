@@ -115,7 +115,7 @@ public final class Container {
     public func register<Service>(
         _ serviceType: Service.Type,
         name: String? = nil,
-        factory: @escaping (Resolver) -> Service
+        factory: @escaping @Sendable @isolated(any) (Resolver) -> Service
     ) -> ServiceEntry<Service> {
         return _register(serviceType, factory: factory, name: name)
     }
